@@ -37,7 +37,7 @@ button.primary{background:var(--green);border-color:var(--green);color:white}but
  <section id="app" class="hidden">
   <div class="top"><div><h1>Desafio dos 100 depósitos</h1><p class="sub">Marque cada valor depois de guardar o dinheiro.</p></div><button id="logout">Sair</button></div>
   <div class="stats">
-   <div class="stat"><div class="label">Saldo inicial</div><div class="value green">R$ 1.627,00</div></div>
+   <div class="stat"><div class="label">Saldo inicial</div><div class="value green" id="initial">R$ 0,00</div></div>
    <div class="stat"><div class="label">Total acumulado</div><div class="value" id="total">R$ 1.627,00</div></div>
    <div class="stat"><div class="label">Falta para a meta</div><div class="value" id="left">R$ 3.423,00</div></div>
   </div>
@@ -51,7 +51,7 @@ button.primary{background:var(--green);border-color:var(--green);color:white}but
   </div></div>
   <div id="grid" class="grid"></div>
   <div id="appMsg" class="message" role="status"></div>
-  <p class="small">O saldo inicial de R$ 1.627,00 já está contabilizado. Os depósitos marcados são salvos na nuvem. Este site é um controle pessoal e não movimenta dinheiro na sua conta.</p>
+  <p class="small">Os depósitos marcados são salvos na nuvem. Este site é um controle pessoal e não movimenta dinheiro na sua conta.</p>
  </section>
 </main>
 <script type="module">
@@ -67,7 +67,7 @@ async function ensureChallenge(){
  const {data,error}=await supabase.from('savings_challenges').select('*').eq('user_id',user.id).maybeSingle();
  if(error)throw error;
  if(data){challenge=data;return}
- const {data:created,error:insertError}=await supabase.from('savings_challenges').insert({user_id:user.id,initial_amount:1627,goal_amount:5050}).select().single();
+ const {data:created,error:insertError}=await supabase.from('savings_challenges').insert({user_id:user.id,initial_amount:0,goal_amount:5050}).select().single();
  if(insertError)throw insertError;challenge=created;
 }
 async function load(){
@@ -82,8 +82,8 @@ async function load(){
  }catch(e){message('appMsg','Não foi possível carregar. Confira a configuração do banco: '+e.message)}
 }
 function render(){
- const extra=[...done].reduce((a,b)=>a+b,0),total=Number(challenge?.initial_amount??1627)+extra,goal=Number(challenge?.goal_amount??5050),left=Math.max(0,goal-total),pct=Math.min(100,total/goal*100);
- $('total').textContent=money(total);$('left').textContent=money(left);$('pct').textContent=pct.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';$('bar').style.width=pct+'%';$('count').textContent=done.size+' de 100 depósitos concluídos';
+ const initial=Number(challenge?.initial_amount??0),extra=[...done].reduce((a,b)=>a+b,0),total=initial+extra,goal=Number(challenge?.goal_amount??5050),left=Math.max(0,goal-total),pct=Math.min(100,total/goal*100);
+ $('initial').textContent=money(initial);$('total').textContent=money(total);$('left').textContent=money(left);$('pct').textContent=pct.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';$('bar').style.width=pct+'%';$('count').textContent=done.size+' de 100 depósitos concluídos';
  $('grid').innerHTML='';
  for(let n=1;n<=100;n++){
   const isDone=done.has(n);if((filter==='done'&&!isDone)||(filter==='pending'&&isDone))continue;
