@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Desafio dos 100 Depósitos</title>
+<meta name="description" content="Acompanhe seus 100 depósitos e sua meta de economia.">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--text:#17231c;--muted:#68766d;--green:#16834a;--pale:#e6f5ec;--line:#e3eae5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:28px 17px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:800}.pill{background:var(--pale);color:var(--green);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:750}
+h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.3px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px}.auth{max-width:500px;margin:20px auto}.auth h2{margin-top:0}.field{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0 13px;font:inherit}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}
+button.primary{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.message{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.label{font-size:13px;color:var(--muted);margin-bottom:7px}.value{font-size:clamp(21px,4vw,29px);font-weight:800;letter-spacing:-.5px}.green{color:var(--green)}
+.progress{height:12px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16834a,#43b879);transition:width .2s}
+.phead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 13px}.toolbar h2{font-size:19px;margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.deposit{padding:13px 7px;text-align:center;border-radius:12px}.deposit.done{background:var(--pale);border-color:#a8d9ba;color:#126b3d}.amount{font-weight:800;font-size:16px}.status{font-size:11px;color:var(--muted);margin-top:4px}.deposit.done .status{color:var(--green)}
+.small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:20px 13px 35px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="top"><div class="brand">✳ Meu desafio financeiro</div><span class="pill">100 DEPÓSITOS</span></div>
+ <section id="auth" class="panel auth">
+  <h2>Entre para salvar seu progresso</h2>
+  <p class="sub">Crie uma conta ou entre com seu e-mail. Seus depósitos ficam vinculados à sua conta.</p>
+  <label for="email">E-mail</label><input id="email" class="field" type="email" autocomplete="email" placeholder="voce@email.com">
+  <label for="password">Senha</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+  <div class="actions"><button id="signup" class="primary">Criar conta</button><button id="login">Entrar</button></div>
+  <div id="authMsg" class="message" role="status"></div>
+ </section>
+ <section id="app" class="hidden">
+  <div class="top"><div><h1>Desafio dos 100 depósitos</h1><p class="sub">Marque cada valor depois de guardar o dinheiro.</p></div><button id="logout">Sair</button></div>
+  <div class="stats">
+   <div class="stat"><div class="label">Saldo inicial</div><div class="value green">R$ 1.627,00</div></div>
+   <div class="stat"><div class="label">Total acumulado</div><div class="value" id="total">R$ 1.627,00</div></div>
+   <div class="stat"><div class="label">Falta para a meta</div><div class="value" id="left">R$ 3.423,00</div></div>
+  </div>
+  <div class="panel">
+   <div class="phead"><strong>Seu progresso</strong><strong id="pct">32,22%</strong></div>
+   <div class="progress"><div class="bar" id="bar"></div></div>
+   <div class="phead" style="color:var(--muted)"><span id="count">0 de 100 depósitos concluídos</span><span>Meta: R$ 5.050,00</span></div>
+  </div>
+  <div class="toolbar"><h2>Seus depósitos</h2><div class="filters">
+   <button data-filter="all" class="active">Todos</button><button data-filter="pending">Pendentes</button><button data-filter="done">Concluídos</button>
+  </div></div>
+  <div id="grid" class="grid"></div>
+  <div id="appMsg" class="message" role="status"></div>
+  <p class="small">O saldo inicial de R$ 1.627,00 já está contabilizado. Os depósitos marcados são salvos na nuvem. Este site é um controle pessoal e não movimenta dinheiro na sua conta.</p>
+ </section>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let user=null,challenge=null,done=new Set(),filter='all',busy=false;
+function message(id,s){$(id).textContent=s||''}
+function showApp(on){$('auth').classList.toggle('hidden',on);$('app').classList.toggle('hidden',!on)}
+async function ensureChallenge(){
+ const {data,error}=await supabase.from('savings_challenges').select('*').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ if(data){challenge=data;return}
+ const {data:created,error:insertError}=await supabase.from('savings_challenges').insert({user_id:user.id,initial_amount:1627,goal_amount:5050}).select().single();
+ if(insertError)throw insertError;challenge=created;
+}
+async function load(){
+ if(!user){showApp(false);return}
+ showApp(true);message('appMsg','Carregando seus depósitos...');
+ try{
+  await ensureChallenge();
+  const {data,error}=await supabase.from('savings_deposits').select('amount').eq('challenge_id',challenge.id);
+  if(error)throw error;
+  done=new Set((data||[]).map(x=>Number(x.amount)));
+  render();message('appMsg','Progresso sincronizado com a nuvem.');
+ }catch(e){message('appMsg','Não foi possível carregar. Confira a configuração do banco: '+e.message)}
+}
+function render(){
+ const extra=[...done].reduce((a,b)=>a+b,0),total=Number(challenge?.initial_amount??1627)+extra,goal=Number(challenge?.goal_amount??5050),left=Math.max(0,goal-total),pct=Math.min(100,total/goal*100);
+ $('total').textContent=money(total);$('left').textContent=money(left);$('pct').textContent=pct.toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';$('bar').style.width=pct+'%';$('count').textContent=done.size+' de 100 depósitos concluídos';
+ $('grid').innerHTML='';
+ for(let n=1;n<=100;n++){
+  const isDone=done.has(n);if((filter==='done'&&!isDone)||(filter==='pending'&&isDone))continue;
+  const b=document.createElement('button');b.className='deposit'+(isDone?' done':'');b.innerHTML=`<div class="amount">${money(n)}</div><div class="status">${isDone?'✓ Concluído':'Marcar depósito'}</div>`;b.disabled=busy;
+  b.addEventListener('click',()=>toggle(n));$('grid').appendChild(b);
+ }
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+async function toggle(n){
+ if(busy)return;busy=true;render();message('appMsg','Salvando...');
+ try{
+  if(done.has(n)){
+   const {error}=await supabase.from('savings_deposits').delete().eq('challenge_id',challenge.id).eq('amount',n);if(error)throw error;done.delete(n);
+  }else{
+   const {error}=await supabase.from('savings_deposits').insert({challenge_id:challenge.id,user_id:user.id,amount:n});if(error)throw error;done.add(n);
+  }
+  message('appMsg','Salvo na nuvem.');
+ }catch(e){message('appMsg','Erro ao salvar: '+e.message)}
+ finally{busy=false;render()}
+}
+$('signup').addEventListener('click',async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||password.length<8){message('authMsg','Informe um e-mail válido e uma senha com pelo menos 8 caracteres.');return}
+ message('authMsg','Criando conta...');
+ const {data,error}=await supabase.auth.signUp({email,password});
+ if(error){message('authMsg',error.message);return}
+ if(data.session){user=data.user;await load()}else message('authMsg','Conta criada! Confira seu e-mail para confirmar o cadastro e depois entre.');
+});
+$('login').addEventListener('click',async()=>{
+ const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){message('authMsg',error.message);return}user=data.user;await load();
+});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();user=null;challenge=null;done.clear();showApp(false)});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render()}));
+const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;await load();
+supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;load()});
+</script>
+</body></html>
