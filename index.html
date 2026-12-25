@@ -22,7 +22,7 @@ button.primary{background:var(--green);border-color:var(--green);color:white}but
 @media(max-width:700px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:20px 13px 35px}}
 @media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head>
+<link rel="stylesheet" href="/legal.css"></head>
 <body>
 <main class="wrap">
  <div class="top"><div class="brand">✳ Meu desafio financeiro</div><span class="pill">100 DEPÓSITOS</span></div>
@@ -121,4 +121,4 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;await load();
 supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;load()});
 </script>
-</body></html>
+<div class="kit-rodape"><div class="kit-links"><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos de uso</a></div><p>Projeto mantido por Matheus Albernaz.</p><p>Contato: <a href="https://wa.me/5516920084802">WhatsApp (16) 92008-4802</a></p></div></body></html>
