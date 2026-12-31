@@ -2,25 +2,31 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Desafio dos 100 Depósitos</title>
+<meta property="og:title" content="Meu Desafio dos 100 Depósitos"><meta property="og:description" content="Acompanhe seus 100 depósitos e sua meta de economia."><meta property="og:image" content="https://desafio100.pages.dev/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Meu Desafio dos 100 Depósitos</title>
 <meta name="description" content="Acompanhe seus 100 depósitos e sua meta de economia.">
 <style>
-:root{--bg:#f4f7f5;--card:#fff;--text:#17231c;--muted:#68766d;--green:#16834a;--pale:#e6f5ec;--line:#e3eae5}
+:root{--bg:#f3f7f4;--card:#ffffff;--text:#18231b;--muted:#69766c;--green:#16834a;--pale:#e7f5eb;--line:#e3eae5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
 .wrap{max-width:1000px;margin:auto;padding:28px 17px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:800}.pill{background:var(--pale);color:var(--green);border-radius:30px;padding:7px 11px;font-size:12px;font-weight:750}
 h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.3px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
 .panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px}.auth{max-width:500px;margin:20px auto}.auth h2{margin-top:0}.field{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0 13px;font:inherit}
-button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}
+button{font:inherit;border:1px solid var(--line);background:#ffffff;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}
 button.primary{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.55;cursor:wait}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.message{font-size:13px;color:var(--muted);min-height:20px;margin-top:10px}.hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.label{font-size:13px;color:var(--muted);margin-bottom:7px}.value{font-size:clamp(21px,4vw,29px);font-weight:800;letter-spacing:-.5px}.green{color:var(--green)}
-.progress{height:12px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16834a,#43b879);transition:width .2s}
+.progress{height:12px;background:#e9efeb;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16834a,#49b875);background:linear-gradient(90deg in oklch,#16834a,#49b875);transition:none}
 .phead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 13px}.toolbar h2{font-size:19px;margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button.active{background:var(--green);color:white;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.deposit{padding:13px 7px;text-align:center;border-radius:12px}.deposit.done{background:var(--pale);border-color:#a8d9ba;color:#126b3d}.amount{font-weight:800;font-size:16px}.status{font-size:11px;color:var(--muted);margin-top:4px}.deposit.done .status{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.deposit{padding:13px 7px;text-align:center;border-radius:12px}.deposit.done{background:var(--pale);border-color:#aad9b8;color:#146b3c}.amount{font-weight:800;font-size:16px}.status{font-size:11px;color:var(--muted);margin-top:4px}.deposit.done .status{color:var(--green)}
 .small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}
 @media(max-width:700px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:20px 13px 35px}}
 @media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* revisao 16 itens */
+:focus-visible{outline:3px solid #1c874d;outline-offset:3px}
+.btn,.button,.gold-btn,.top-cta,.header-cta,button{white-space:nowrap}
+html,body{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="/legal.css"></head>
 <body>
